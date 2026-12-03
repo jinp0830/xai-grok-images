@@ -1,0 +1,99 @@
+{
+  "id": "jinp0830/xai-grok-images",
+  "version": "0.1.0",
+  "engines": {
+    "ohmygame-api": "^2.38.0"
+  },
+  "displayName": "xAI Grok Imagine",
+  "description": "用 xAI 官方接口（Grok Imagine）生成和编辑图片，支持 1K/2K 分辨率与多种画幅比例。",
+  "longDescription": "把 xAI 的 Grok Imagine 图片模型接进 OhMyGame：文生图、按参考图编辑（最多 5 张）、1K/2K 分辨率、1:1 到 21:9 的画幅比例，以及 low/medium 质量档。请求直接发往 api.x.ai，不经过任何中间商。",
+  "examples": [
+    "用 Grok 生成一张 16:9 的赛博朋克城市夜景",
+    "把这张参考图改成 2K、3:2 的水彩风格",
+    "生成一张 1:1 的产品图，背景纯白"
+  ],
+  "categories": [
+    "integration",
+    "art"
+  ],
+  "icon": "./assets/icon.svg",
+  "capabilities": {
+    "secrets": true,
+    "network": [
+      "api.x.ai",
+      "imgen.x.ai"
+    ]
+  },
+  "configuration": {
+    "apiKey": {
+      "type": "secret",
+      "title": "xAI API key",
+      "description": "在 x.ai 控制台创建的密钥，形如 xai-…。只保存在这台电脑上。",
+      "required": true
+    }
+  },
+  "contributes": {
+    "providers": [
+      {
+        "id": "grok-imagine",
+        "title": "xAI Grok Imagine",
+        "apiKey": "apiKey",
+        "media": {
+          "adapter": "./adapter.js",
+          "auth": {
+            "header": "Authorization",
+            "scheme": "Bearer"
+          },
+          "image": {
+            "models": [
+              {
+                "id": "grok-imagine-image-2.0",
+                "title": "Grok Imagine Image 2.0",
+                "description": "xAI 最新的图片模型：文生图，以及带最多 5 张参考图的编辑。",
+                "data": {
+                  "baseUrl": "https://api.x.ai/v1"
+                },
+                "resolutions": [
+                  "1K",
+                  "2K"
+                ],
+                "aspectRatios": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ],
+                "supportsResolution": true,
+                "supportsAspectRatio": true,
+                "maxReferenceImages": 5,
+                "promptOptionalWithReference": true,
+                "params": {
+                  "quality": {
+                    "type": "select",
+                    "title": "质量",
+                    "description": "low 更快更便宜，medium 细节更好。",
+                    "default": "medium",
+                    "options": [
+                      {
+                        "value": "low",
+                        "title": "低（快、便宜）"
+                      },
+                      {
+                        "value": "medium",
+                        "title": "中（细节更好）"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

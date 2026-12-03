@@ -1,0 +1,20 @@
+{
+  "name": "@jinp0830/xai-grok-images",
+  "version": "0.1.0",
+  "description": "用 xAI 官方接口（Grok Imagine）生成和编辑图片，支持 1K/2K 分辨率与多种画幅比例。",
+  "keywords": [
+    "ohmygame-plugin"
+  ],
+  "files": [
+    ".ohmygame-plugin",
+    "adapter.js",
+    "assets"
+  ],
+  "scripts": {
+    "check": "ohmygame-plugin check",
+    "pack": "ohmygame-plugin pack"
+  },
+  "devDependencies": {
+    "@ohmygame/plugin-cli": "^2.38.0"
+  }
+}

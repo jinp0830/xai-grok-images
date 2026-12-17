@@ -1,0 +1,48 @@
+{
+  "name": "xai-grok-images",
+  "displayName": {
+    "en": "xAI Grok Imagine",
+    "zh-CN": "xAI Grok Imagine"
+  },
+  "version": "0.2.0",
+  "description": {
+    "en": "Generate and edit images with xAI's official Grok Imagine API (1K/2K, multiple aspect ratios, up to 5 reference images).",
+    "zh-CN": "用 xAI 官方接口（Grok Imagine）生成和编辑图片，支持 1K/2K 分辨率、多种画幅比例与最多 5 张参考图。"
+  },
+  "about": {
+    "en": "Connects xAI's Grok Imagine image model directly to OhMyGame: text-to-image generation, reference-based editing (up to 5 images), 1K/2K resolutions, 1:1 through 21:9 aspect ratios, and low/medium/auto quality settings. Requests go straight to api.x.ai using your own xAI API key.",
+    "zh-CN": "把 xAI 的 Grok Imagine 图片模型接进 OhMyGame：支持文生图、按参考图编辑（最多 5 张）、1K/2K 分辨率、1:1 到 21:9 的画幅比例，以及 low/medium/auto 质量档。请求使用你自己的密钥直接发往 api.x.ai，不经过任何中间商。"
+  },
+  "homepage": "https://docs.x.ai/",
+  "icon": "assets/icon.svg",
+  "try": [
+    {
+      "en": "Generate a 16:9 cyberpunk city nightscape with Grok Imagine.",
+      "zh-CN": "用 Grok 生成一张 16:9 的赛博朋克城市夜景"
+    },
+    {
+      "en": "Restyle this reference image into a 2K 3:2 watercolor illustration.",
+      "zh-CN": "把这张参考图改成 2K、3:2 的水彩风格"
+    },
+    {
+      "en": "Generate a 1:1 product photo on a pure white background.",
+      "zh-CN": "生成一张 1:1 的产品图，背景纯白"
+    }
+  ],
+  "secrets": {
+    "apiKey": {
+      "title": {
+        "en": "xAI API Key",
+        "zh-CN": "xAI API 密钥"
+      },
+      "about": {
+        "en": "xAI API key from console.x.ai (starts with xai-). Stored only on this computer.",
+        "zh-CN": "在 console.x.ai 控制台创建的密钥（形如 xai-…），只保存在这台电脑上。"
+      },
+      "hosts": [
+        "api.x.ai"
+      ]
+    }
+  },
+  "entries": "./entries.mjs"
+}
